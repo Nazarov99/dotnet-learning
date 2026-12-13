@@ -12,3 +12,4 @@ C:\Users\Admin\Desktop\dotnet-learning\Hello\obj\Debug\net10.0\refint\Hello.dll
 C:\Users\Admin\Desktop\dotnet-learning\Hello\obj\Debug\net10.0\Hello.pdb
 C:\Users\Admin\Desktop\dotnet-learning\Hello\obj\Debug\net10.0\Hello.genruntimeconfig.cache
 C:\Users\Admin\Desktop\dotnet-learning\Hello\obj\Debug\net10.0\ref\Hello.dll
+C:\Users\Admin\Desktop\dotnet-learning\Hello\obj\Debug\net10.0\Hello.sourcelink.json
