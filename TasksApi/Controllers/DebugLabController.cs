@@ -29,4 +29,17 @@ public class DebugLabController(ILogger<DebugLabController> logger) : Controller
         }
         return total;
     }
+    
+    [HttpGet("discount")]
+    public IActionResult Discount([FromQuery] decimal price, [FromQuery] int percent)
+    {
+        if (price <= 0 || percent <= 0 || percent > 100)
+        {
+            return BadRequest("Цена должна быть больше 0, а процент скидки — в диапазоне от 1 до 100.");
+        }
+        
+        var discount = price * (percent / (decimal)100);
+        var final = price - discount;
+        return Ok(new { price, percent, discount, final });
+    }
 }
