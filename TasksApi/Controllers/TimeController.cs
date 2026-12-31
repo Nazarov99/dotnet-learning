@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Humanizer;
+using System.Globalization;
 
 namespace TasksApi.Controllers;
 
@@ -40,5 +42,18 @@ public class TimeController: ControllerBase
         var resultDate = now.AddDays(days);
 
         return Ok(new { resultDate });
+    }
+    
+    [HttpGet("ago")]
+    public IActionResult Ago([FromQuery] int hours)
+    {
+        if (hours < 0 || hours > 720)
+        {
+            return BadRequest("hours должен быть от 0 до 720");
+        }
+        
+        var moment = DateTime.UtcNow.AddHours(-hours).Humanize(culture: new CultureInfo("ru-RU"));
+     
+        return Ok(new { text = moment });
     }
 }   

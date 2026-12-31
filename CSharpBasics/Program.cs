@@ -1,4 +1,6 @@
 ﻿using System.Globalization;
+using CSharpBasics.Utils;
+using Humanizer;
 
 // 1. Типы и GetType
 //var a = 42;
@@ -262,3 +264,55 @@
     //            break;
     //    }
     //}
+
+
+    //Console.WriteLine(StringTools.Truncate("Очень длинный текст", suffix: ">"));
+
+    //Console.WriteLine(StringTools.TryParseAge("25", out _));
+    
+    //Console.WriteLine(StringTools.Sum(1, 2, 3));
+    
+    //Console.WriteLine(StringTools.Format(1234.5m)); 
+    
+    
+    //int n = 1;  
+    //
+    //ParamLab.A(n); 
+    //
+    //Console.WriteLine(n);
+    //
+    //int m = 1; 
+    //
+    //ParamLab.B(ref m); 
+    //
+    //Console.WriteLine(m);
+    //
+    //var l = new List<int> { 1 }; 
+    //
+    //ParamLab.C(l); 
+    //
+    //Console.WriteLine(string.Join(",", l));
+    
+    
+    
+    var ru = new CultureInfo("ru-RU");
+    Console.WriteLine("user_first_name".Humanize());
+    Console.WriteLine(DateTime.UtcNow.AddHours(-3).Humanize(culture: ru));
+    Console.WriteLine(TimeSpan.FromMinutes(90).Humanize(2, culture: ru));
+    Console.WriteLine(1234.ToWords(ru));
+    Console.WriteLine("файл".ToQuantity(5));
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    

@@ -8,4 +8,8 @@
     <WarningsAsErrors>nullable</WarningsAsErrors>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Humanizer" Version="3.0.10" />
+  </ItemGroup>
+
 </Project>
