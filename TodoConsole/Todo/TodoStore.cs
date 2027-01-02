@@ -2,44 +2,46 @@ namespace TodoConsole.Todo;
 
 public static class TodoStore
 {
-    private static readonly Dictionary<int, (string Title, bool IsDone)> _tasks = new();
+    private static readonly Dictionary<int, TodoItem> _tasks = new();
     private static int _nextId = 1;
     public const int MaxTitleLength = 100;
     
-    public static (int id, string title) Add(string title)
+    public static TodoItem Add(string title)
     {
         int id = _nextId++;
-        _tasks[id] = (title, false);
-        return (id, title);
+        var item = new TodoItem(id, title, false);
+        _tasks[id] = item;
+        return item;
     }
 
     public static bool Complete(int id)
     {
-        if (!_tasks.TryGetValue(id, out var task))
+        if (!_tasks.TryGetValue(id, out TodoItem? item))
             return false;
-
-        _tasks[id] = (task.Title, true);
+        
+        _tasks[id] = item with { IsDone = true };
         return true;
     }
 
     public static bool Undo(int id)
     {
-        if (!_tasks.TryGetValue(id, out var task))
+        if (!_tasks.TryGetValue(id, out TodoItem? item))
             return false;
         
-        _tasks[id] = (task.Title, false);
+        _tasks[id] = item with { IsDone = false };
         return true;
     }
 
     public static bool Edit(int id, string title)
     {
-        if (!_tasks.TryGetValue(id, out var task))
+        if (!_tasks.TryGetValue(id, out TodoItem? item))
             return false;
         
-        if (task.Title == title)
+        if (item.Title == title)
             return false;
         
-        _tasks[id] = (title, task.IsDone);
+        _tasks[id] = item with { Title = title, IsDone = item.IsDone };
+        
         return true;
     }
 
@@ -48,7 +50,7 @@ public static class TodoStore
         return _tasks.Remove(id);
     }
 
-    public static IReadOnlyDictionary<int, (string Title, bool IsDone)> GetAll()
+    public static IReadOnlyDictionary<int, TodoItem> GetAll()
     {
         return _tasks;
     }

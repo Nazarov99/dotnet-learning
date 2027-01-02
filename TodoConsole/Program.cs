@@ -23,7 +23,7 @@ while (true)
             
             var item = TodoStore.Add(argument);
             
-            Console.WriteLine($"Добавлено: #{item.id} {item.title}");
+            Console.WriteLine($"Добавлено: #{item.Id} {item.Title}");
             break;
         case "list":
             if (tasks.Count == 0)
