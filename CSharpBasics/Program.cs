@@ -1,4 +1,5 @@
 ﻿using System.Globalization;
+using CSharpBasics;
 using CSharpBasics.Utils;
 using Humanizer;
 
@@ -295,18 +296,15 @@ using Humanizer;
     
     
     
-    var ru = new CultureInfo("ru-RU");
-    Console.WriteLine("user_first_name".Humanize());
-    Console.WriteLine(DateTime.UtcNow.AddHours(-3).Humanize(culture: ru));
-    Console.WriteLine(TimeSpan.FromMinutes(90).Humanize(2, culture: ru));
-    Console.WriteLine(1234.ToWords(ru));
-    Console.WriteLine("файл".ToQuantity(5));
+    //var ru = new CultureInfo("ru-RU");
+    //Console.WriteLine("user_first_name".Humanize());
+    //Console.WriteLine(DateTime.UtcNow.AddHours(-3).Humanize(culture: ru));
+    //Console.WriteLine(TimeSpan.FromMinutes(90).Humanize(2, culture: ru));
+    //Console.WriteLine(1234.ToWords(ru));
+    //Console.WriteLine("файл".ToQuantity(5));
     
     
-    
-    
-    
-    
+    JsonLab.Run();
     
     
     
